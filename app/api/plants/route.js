@@ -13,14 +13,16 @@ export async function GET() {
       nutrients: r.nutrients ? JSON.parse(r.nutrients) : [],
       seasons: r.seasons ? JSON.parse(r.seasons) : [],
     }));
-    return NextResponse.json(parsed);
+    return NextResponse.json(parsed, { headers: { "x-data-source": "db" } });
   } catch (err) {
     console.error("Failed to query plants:", err);
     // If the database is not available (for example on a fresh deploy),
     // fall back to the bundled plant database so the frontend can still function.
     try {
       const fallback = JSON.parse(plantDatabase || "[]");
-      return NextResponse.json(fallback);
+      return NextResponse.json(fallback, {
+        headers: { "x-data-source": "fallback" },
+      });
     } catch (parseErr) {
       console.error("Failed to parse fallback plant database:", parseErr);
       return NextResponse.json(
