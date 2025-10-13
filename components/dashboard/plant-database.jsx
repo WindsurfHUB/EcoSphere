@@ -47,7 +47,20 @@ export function PlantDatabase({ plants = [], onPlantSelect }) {
       </CardHeader>
       <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {plants.map((plant, index) => {
-          const imageUrl = plant.image_url || DEFAULT_IMAGE;
+          let imageUrl = plant.image_url || DEFAULT_IMAGE;
+          // If the imageUrl is a Google search redirect (contains the real URL in the q= param), unwrap it
+          try {
+            const parsed = new URL(imageUrl);
+            if (
+              parsed.hostname === "www.google.com" &&
+              parsed.pathname === "/search"
+            ) {
+              const q = parsed.searchParams.get("q");
+              if (q) imageUrl = q;
+            }
+          } catch (e) {
+            // ignore invalid URL and keep imageUrl as-is
+          }
           const LightIcon = lightLevelIcons[plant?.light] || Sun;
           const WaterIcon = waterNeedsIcons[plant?.water_needs] || Droplets;
           const tempRange =

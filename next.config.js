@@ -62,6 +62,12 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "i.etsystatic.com",
+        port: "",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
         hostname: "scontent-bkk1-2.xx.fbcdn.net",
         port: "",
         pathname: "/**",
