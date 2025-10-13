@@ -34,14 +34,13 @@ export default function AiSuggestionsPage() {
       })
       .then((data) => {
         if (!mounted) return;
-        // Ensure we always set an array to avoid .filter errors
+        // Accept two shapes: array (legacy) or { data: [...], source }
         if (Array.isArray(data)) {
           setAllPlants(data);
+        } else if (data && Array.isArray(data.data)) {
+          setAllPlants(data.data);
         } else {
-          console.warn(
-            "/api/plants returned non-array data - expected array",
-            data
-          );
+          console.warn("/api/plants returned unexpected data shape", data);
           setAllPlants([]);
         }
       })

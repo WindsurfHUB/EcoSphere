@@ -18,7 +18,6 @@ import {
   ArrowDown,
 } from "lucide-react";
 import { AddPlantDialog } from "./add-plant-dialog";
-// const DEFAULT_IMAGE = "https://picsum.photos/seed/plant-generic/200/150";
 
 const lightLevelIcons = {
   สูง: Sun,
