@@ -61,6 +61,20 @@ export function PlantDatabase({ plants = [], onPlantSelect }) {
           } catch (e) {
             // ignore invalid URL and keep imageUrl as-is
           }
+          // Hosts allowed for Next/Image optimization (keep in sync with next.config.js)
+          const NEXT_IMAGE_HOSTS = new Set([
+            "placehold.co",
+            "images.unsplash.com",
+            "picsum.photos",
+            "f.ptcdn.info",
+            "lh3.googleusercontent.com",
+            "thethaiger.com",
+            "www.chiataigroup.com",
+            "morkeaw.net",
+            "img.kapook.com",
+            "i.etsystatic.com",
+            "scontent-bkk1-2.xx.fbcdn.net",
+          ]);
           const LightIcon = lightLevelIcons[plant?.light] || Sun;
           const WaterIcon = waterNeedsIcons[plant?.water_needs] || Droplets;
           const tempRange =
@@ -80,14 +94,40 @@ export function PlantDatabase({ plants = [], onPlantSelect }) {
               onClick={() => onPlantSelect(plant)}
             >
               <div className="relative w-full h-32">
-                <Image
-                  src={imageUrl}
-                  alt={plant.name || "Plant image"}
-                  fill
-                  className="object-cover"
-                  priority={index < 6}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                {(() => {
+                  try {
+                    const parsed = new URL(imageUrl);
+                    const host = parsed.hostname;
+                    if (NEXT_IMAGE_HOSTS.has(host)) {
+                      return (
+                        <>
+                          <Image
+                            src={imageUrl}
+                            alt={plant.name || "Plant image"}
+                            fill
+                            className="object-cover"
+                            priority={index < 6}
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        </>
+                      );
+                    }
+                  } catch (e) {
+                    // fall back to img below
+                  }
+
+                  // Fallback: render plain img tag for hosts not configured in next.config.js
+                  return (
+                    <>
+                      <img
+                        src={imageUrl}
+                        alt={plant.name || "Plant image"}
+                        className="object-cover w-full h-full"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </>
+                  );
+                })()}
               </div>
 
               <CardHeader className="p-4 flex-grow">
