@@ -24,7 +24,14 @@ export default function AiSuggestionsPage() {
   useEffect(() => {
     let mounted = true;
     fetch("/api/plants")
-      .then((r) => r.json())
+      .then((r) => {
+        if (!mounted) return [];
+        if (!r.ok) {
+          console.warn(`/api/plants responded with status ${r.status}`);
+          return [];
+        }
+        return r.json();
+      })
       .then((data) => {
         if (!mounted) return;
         // Ensure we always set an array to avoid .filter errors
