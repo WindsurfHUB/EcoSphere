@@ -26,10 +26,21 @@ export default function AiSuggestionsPage() {
     fetch("/api/plants")
       .then((r) => r.json())
       .then((data) => {
-        if (mounted) setAllPlants(data || []);
+        if (!mounted) return;
+        // Ensure we always set an array to avoid .filter errors
+        if (Array.isArray(data)) {
+          setAllPlants(data);
+        } else {
+          console.warn(
+            "/api/plants returned non-array data - expected array",
+            data
+          );
+          setAllPlants([]);
+        }
       })
       .catch((err) => {
         console.error("Failed to load plants from API", err);
+        if (mounted) setAllPlants([]);
       });
     return () => {
       mounted = false;
@@ -79,7 +90,11 @@ export default function AiSuggestionsPage() {
   }, []);
 
   const filteredPlants = useMemo(() => {
-    return allPlants.filter((plant) => plant.seasons.includes(selectedSeason));
+    if (!Array.isArray(allPlants)) return [];
+    return allPlants.filter(
+      (plant) =>
+        Array.isArray(plant.seasons) && plant.seasons.includes(selectedSeason)
+    );
   }, [allPlants, selectedSeason]);
 
   const handleSelectPlant = (plant) => {
