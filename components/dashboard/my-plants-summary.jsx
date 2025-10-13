@@ -7,7 +7,6 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Badge } from "@/components/ui/badge";
 
 const statusVariantMap = {
@@ -32,7 +31,7 @@ const statusTextMap = {
 
 export function MyPlantsSummary({ plants }) {
   const getImage = (imageId) => {
-    return PlaceHolderImages.find((img) => img.id === imageId);
+    // no placeholder lookup: show images only from plant.image_url
   };
 
   return (
@@ -47,7 +46,7 @@ export function MyPlantsSummary({ plants }) {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {plants.map((plant) => {
             const placeholder = getImage(plant.imageId || "plant-generic");
-            const imageUrl = plant.image_url || placeholder?.imageUrl || "";
+            const imageUrl = plant.image_url || "";
             // whitelist similar to plant-database.jsx
             const NEXT_IMAGE_HOSTS = new Set([
               "placehold.co",

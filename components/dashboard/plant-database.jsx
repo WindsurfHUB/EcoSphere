@@ -98,42 +98,44 @@ export function PlantDatabase({ plants = [], onPlantSelect }) {
               className="overflow-hidden flex flex-col hover:bg-muted/50 transition-all duration-300 hover:shadow-md hover:-translate-y-1 cursor-pointer"
               onClick={() => onPlantSelect(plant)}
             >
-              <div className="relative w-full h-32">
-                {(() => {
-                  try {
-                    const parsed = new URL(imageUrl);
-                    const host = parsed.hostname;
-                    if (NEXT_IMAGE_HOSTS.has(host)) {
-                      return (
-                        <>
-                          <Image
-                            src={imageUrl}
-                            alt={plant.name || "Plant image"}
-                            fill
-                            className="object-cover"
-                            priority={index < 6}
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                        </>
-                      );
+              {imageUrl ? (
+                <div className="relative w-full h-32">
+                  {(() => {
+                    try {
+                      const parsed = new URL(imageUrl);
+                      const host = parsed.hostname;
+                      if (NEXT_IMAGE_HOSTS.has(host)) {
+                        return (
+                          <>
+                            <Image
+                              src={imageUrl}
+                              alt={plant.name || "Plant image"}
+                              fill
+                              className="object-cover"
+                              priority={index < 6}
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                          </>
+                        );
+                      }
+                    } catch (e) {
+                      // fall back to img below
                     }
-                  } catch (e) {
-                    // fall back to img below
-                  }
 
-                  // Fallback: render plain img tag for hosts not configured in next.config.js
-                  return (
-                    <>
-                      <img
-                        src={imageUrl}
-                        alt={plant.name || "Plant image"}
-                        className="object-cover w-full h-full"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                    </>
-                  );
-                })()}
-              </div>
+                    // Fallback: render plain img tag for hosts not configured in next.config.js
+                    return (
+                      <>
+                        <img
+                          src={imageUrl}
+                          alt={plant.name || "Plant image"}
+                          className="object-cover w-full h-full"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                      </>
+                    );
+                  })()}
+                </div>
+              ) : null}
 
               <CardHeader className="p-4 flex-grow">
                 <CardTitle className="text-xl text-center">
