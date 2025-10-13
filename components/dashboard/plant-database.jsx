@@ -52,7 +52,7 @@ export function PlantDatabase({ plants = [], onPlantSelect }) {
       </CardHeader>
       <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {plants.map((plant, index) => {
-          let imageUrl = plant.image_url || DEFAULT_IMAGE;
+          let imageUrl = plant.image_url;
           // If the imageUrl is a Google search redirect (contains the real URL in the q= param), unwrap it
           try {
             const parsed = new URL(imageUrl);
