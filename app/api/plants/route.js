@@ -1,5 +1,6 @@
 import pool from "@/lib/db";
 import { NextResponse } from "next/server";
+import { plantDatabase } from "@/lib/data";
 
 export async function GET() {
   try {
@@ -15,10 +16,18 @@ export async function GET() {
     return NextResponse.json(parsed);
   } catch (err) {
     console.error("Failed to query plants:", err);
-    return NextResponse.json(
-      { error: "Failed to load plants" },
-      { status: 500 }
-    );
+    // If the database is not available (for example on a fresh deploy),
+    // fall back to the bundled plant database so the frontend can still function.
+    try {
+      const fallback = JSON.parse(plantDatabase || "[]");
+      return NextResponse.json(fallback);
+    } catch (parseErr) {
+      console.error("Failed to parse fallback plant database:", parseErr);
+      return NextResponse.json(
+        { error: "Failed to load plants" },
+        { status: 500 }
+      );
+    }
   }
 }
 
