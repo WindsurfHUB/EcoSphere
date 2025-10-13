@@ -1,0 +1,46 @@
+{
+  "placeholderImages": [
+    {
+      "id": "morning-glory",
+      "description": "A bundle of fresh morning glory.",
+      "imageUrl": "https://f.ptcdn.info/701/088/000/mdftdy18iuO1Eebs721-o.jpg",
+      "imageHint": "morning glory"
+    },
+    {
+      "id": "holy-basil",
+      "description": "Holy basil leaves.",
+      "imageUrl": "https://lh3.googleusercontent.com/proxy/swJ8FhGFSBYMr4dZe21XPVn1s1B2eR6neH1142NV1fQKQHzc-Qq8NpBAHfJdLIcsoUv9OeVcxDpYPf99JtSmeepRIf-Y4hMO_-wGPNiapBOBZSvp1ViO2a9RdWwhUJPY65_cxuI",
+      "imageHint": "holy basil"
+    },
+    {
+      "id": "chilli",
+      "description": "Red and green chilli peppers.",
+      "imageUrl": "https://thethaiger.com/th/wp-content/uploads/2023/10/Screenshot_26.jpg",
+      "imageHint": "chilli peppers"
+    },
+    {
+      "id": "cucumber",
+      "description": "Fresh cucumbers on a vine.",
+      "imageUrl": "https://www.chiataigroup.com/imgadmins/detail_photo/Detail_th_1739958972.jpg",
+      "imageHint": "cucumber"
+    },
+    {
+      "id": "long-bean",
+      "description": "A bundle of long beans.",
+      "imageUrl": "https://morkeaw.net/wp-content/uploads/2020/07/%E0%B8%96%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B8%9D%E0%B8%B1%E0%B8%81%E0%B8%A2%E0%B8%B2%E0%B8%A7.jpg",
+      "imageHint": "long beans"
+    },
+    {
+      "id": "lemongrass",
+      "description": "Stalks of lemongrass.",
+      "imageUrl": "https://img.kapook.com/u/2016/saranya/health/food/takrai.jpg",
+      "imageHint": "lemongrass"
+    },
+    {
+      "id": "plant-generic",
+      "description": "A generic plant.",
+      "imageUrl": "https://picsum.photos/seed/plant-generic/200/150",
+      "imageHint": "plant"
+    }
+  ]
+}
