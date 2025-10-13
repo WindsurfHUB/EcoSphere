@@ -61,11 +61,6 @@ export function MyPlants({ plants, onPlantSelect }) {
                             </div>
                             <FarmPlot plant={plant} />
                         </div>
-                         <div className="flex justify-center gap-2">
-                            <PlantNeedIndicator Icon={Droplets} active={plant.status !== 'needs-water' && plant.status !== 'overwatered'} color="bg-sky-500 border-sky-400" label="Water" />
-                            <PlantNeedIndicator Icon={Sun} active={plant.status !== 'needs-light'} color="bg-amber-400 border-amber-300" label="Sunlight" />
-                            <PlantNeedIndicator Icon={Thermometer} active={plant.status !== 'dehydrated'} color="bg-green-500 border-green-400" label="Temperature" />
-                        </div>
                     </div>
                 )
             })}
