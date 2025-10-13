@@ -33,6 +33,11 @@ const waterNeedsIcons = {
 };
 
 export function PlantDatabase({ plants = [], onPlantSelect }) {
+  // Show image URLs when `?showImageUrls=1` is present in the URL (helpful for debugging deploys)
+  const showImageUrls =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("showImageUrls") === "1";
+
   return (
     <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
       <CardHeader>
@@ -176,6 +181,12 @@ export function PlantDatabase({ plants = [], onPlantSelect }) {
                   </div>
                 </div>
               </CardContent>
+              {showImageUrls && (
+                <div className="p-2 text-xs text-left text-muted-foreground break-all">
+                  <strong className="block">URL:</strong>
+                  <span>{imageUrl}</span>
+                </div>
+              )}
             </Card>
           );
         })}
