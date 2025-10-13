@@ -87,28 +87,6 @@ export function PlantStatusCard({ plant }) {
             </span>
           </div>
         </div>
-
-        {/* Status Indicators */}
-        <div className="flex flex-col gap-3">
-          <PlantNeedIndicator
-            Icon={Droplets}
-            active={plant.status === "watering" || plant.status === "healthy"}
-            color="bg-sky-500 border-sky-400"
-            label="Water"
-          />
-          <PlantNeedIndicator
-            Icon={Sun}
-            active={plant.status === "healthy"}
-            color="bg-amber-400 border-amber-300"
-            label="Sunlight"
-          />
-          <PlantNeedIndicator
-            Icon={Thermometer}
-            active={plant.status !== "dehydrated"}
-            color="bg-green-500 border-green-400"
-            label="Temperature"
-          />
-        </div>
       </div>
 
       <div

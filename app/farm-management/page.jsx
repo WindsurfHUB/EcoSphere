@@ -2,6 +2,10 @@
 import { useState, useEffect } from "react";
 import { MyPlants } from "@/components/dashboard/my-plants";
 import { PlantStatusDetail } from "@/components/dashboard/plant-status-detail";
+import { myPlants } from "@/lib/data";
+
+// Toggle to use mock plant data instead of calling /api/plants
+const MOCK_MODE = true;
 
 // Mock logs for demonstration
 const mockLogs = [
@@ -22,6 +26,13 @@ export default function FarmManagementPage() {
 
   useEffect(() => {
     let mounted = true;
+
+    if (MOCK_MODE) {
+      // Use bundled mock plants and skip network fetch.
+      setPlants(Array.isArray(myPlants) ? myPlants : []);
+      return () => (mounted = false);
+    }
+
     fetch("/api/plants")
       .then((r) => r.json())
       .then((data) => {
